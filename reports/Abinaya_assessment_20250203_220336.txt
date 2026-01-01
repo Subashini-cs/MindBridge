@@ -1,0 +1,40 @@
+Postpartum Depression Assessment Report
+Patient Name: Abinaya
+Date: 2025-02-03 22:03
+--------------------------------------------------
+
+Assessment Details:
+Q: I have been able to laugh and see the funny side of things
+A: Not quite so much now (Score: 2)
+
+Q: I have looked forward with enjoyment to things
+A: Hardly at all (Score: 0)
+
+Q: I have blamed myself unnecessarily when things went wrong
+A: Yes, quite often (Score: 3)
+
+Q: I have been anxious or worried for no good reason
+A: As much as I always could (Score: 0)
+
+Q: I have felt scared or panicky for no very good reason
+A: As much as I ever could (Score: 0)
+
+Q: Things have been getting on top of me
+A: Hardly ever (Score: 1)
+
+Q: I have been so unhappy that I have had difficulty sleeping
+A: Not at all (Score: 3)
+
+Q: I have felt sad or miserable
+A: Definitely less than I used to (Score: 2)
+
+Q: I have been so unhappy that I have been crying
+A: Yes, quite often (Score: 3)
+
+Q: The thought of harming myself has occurred to me
+A: As much as I always could (Score: 0)
+
+Interpretation:
+Higher risk of postpartum depression. Strongly recommended to consult a mental health professional.
+
+Total Score: 14

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motherhood Journey - Creative Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f1f8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #6b4873;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-message {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .task-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .task-title {
+            color: #6b4873;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .task-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .button {
+            background-color: #8e629c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .button:hover {
+            background-color: #6b4873;
+        }
+
+        .button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #f0e6f3;
+            color: #6b4873;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: background-color 0.3s;
+        }
+
+        .file-label:hover {
+            background-color: #e5d5eb;
+        }
+
+        .feedback-container {
+            background-color: #f0e6f3;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #8e629c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .inspiration-quote {
+            font-style: italic;
+            color: #8e629c;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f0e6f3;
+            border-radius: 10px;
+        }
+
+        .progress-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .progress-title {
+            color: #6b4873;
+            margin-bottom: 10px;
+        }
+
+        .completed-tasks {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .selected-file-name {
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .error-message {
+            color: #dc3545;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Creative Journey</h1>
+            <p>A space for expression, healing, and growth</p>
+        </div>
+
+        <div class="welcome-message">
+            <h2>Welcome, Beautiful Soul 🌸</h2>
+            <p>Every small step you take is a victory. Today, let's channel your thoughts into something creative. 
+               These activities are designed to help you express yourself and find moments of joy in your day.</p>
+            <div class="inspiration-quote">
+                "You are stronger than you know, braver than you believe, and more capable than you can imagine."
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="button" id="newTaskButton" onclick="getNewTask()">Get Today's Creative Task</button>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="taskContainer" class="task-container">
+            <h3 class="task-title" id="taskTitle"></h3>
+            <p class="task-description" id="taskDescription"></p>
+            
+            <div class="upload-section" id="uploadSection">
+                <label class="file-label">
+                    <span>Upload Your Creation</span>
+                    <input type="file" class="file-input" id="fileInput" accept="image/*,.txt,.doc,.docx" onchange="updateFileName()">
+                </label>
+                <div id="selectedFileName" class="selected-file-name"></div>
+                <button class="button" id="submitButton" onclick="evaluateSubmission()">Submit for Feedback</button>
+            </div>
+        </div>
+
+        <div id="loadingSection" class="loading">
+            <div class="loading-spinner"></div>
+            <p>Processing your creative work...</p>
+        </div>
+
+        <div id="feedbackContainer" class="feedback-container">
+            <h3>Your Feedback</h3>
+            <p id="feedbackText"></p>
+        </div>
+
+        <div class="progress-container">
+            <h3 class="progress-title">Your Journey</h3>
+            <p class="completed-tasks">Tasks Completed: <span id="tasksCompleted">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        const GEMINI_API_KEY = 'AIzaSyCSiOHQS-_ctcrUyjCd0rpIurbkP8vGWok';
+        const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+        
+        let completedTasks = 0;
+
+        function updateFileName() {
+            const fileInput = document.getElementById('fileInput');
+            const fileNameDisplay = document.getElementById('selectedFileName');
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = `Selected: ${fileInput.files[0].name}`;
+            } else {
+                fileNameDisplay.textContent = '';
+            }
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+
+        async function getNewTask() {
+            const taskButton = document.getElementById('newTaskButton');
+            const loadingSection = document.getElementById('loadingSection');
+            taskButton.disabled = true;
+            loadingSection.style.display = 'block';
+
+            const prompt = {
+                contents: [{
+                    parts: [{
+                        text: `Generate a creative task for someone dealing with postpartum depression. 
+                              Make it gentle, uplifting, and achievable in 15-30 minutes.
+                              Format your response exactly like this example:
+                              {
+                                  "title": "Draw a Peaceful Garden",
+                                  "description": "Take a few peaceful moments to sketch a small garden. Include your favorite flower and perhaps a cozy bench where you might sit. Don't worry about perfection - this is about expressing your ideal peaceful space."
+                              }`
+                    }]
+                }]
+            };
+
+            try {
+                const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(prompt)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to get task');
+                }
+
+                const data = await response.json();
+                let taskText = data.candidates[0].content.parts[0].text;
+                taskText = taskText.replace(/```json/g, '').replace(/```/g, '').trim();
+                
+                let task;
+                try {
+                    task = JSON.parse(taskText);
+                } catch (e) {
+                    const titleMatch = taskText.match(/"title":\s*"([^"]+)"/);
+                    const descriptionMatch = taskText.match(/"description":\s*"([^"]+)"/);
+                    
+                    if (titleMatch && descriptionMatch) {
+                        task = {
+                            title: titleMatch[1],
+                            description: descriptionMatch[1]
+                        };
+                    } else {
+                        throw new Error('Invalid task format');
+                    }
+                }
+
+                document.getElementById('taskTitle').textContent = task.title;
+                document.getElementById('taskDescription').textContent = task.description;
+                document.getElementById('taskContainer').style.display = 'block';
+                document.getElementById('uploadSection').style.display = 'block';
+                document.getElementById('feedbackContainer').style.display = 'none';
+                document.getElementById('selectedFileName').textContent = '';
+                document.getElementById('fileInput').value = '';
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Unable to get a new task. Please try again.');
+            } finally {
+                taskButton.disabled = false;
+                loadingSection.style.display = 'none';
+            }
+        }
+
+        async function evaluateSubmission() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files[0]) {
+                showError('Please upload your work first.');
+                return;
+            }
+
+            const submitButton = document.getElementById('submitButton');
+            const loadingSection = document.getElementById('loadingSection');
+            submitButton.disabled = true;
+            loadingSection.style.display = 'block';
+
+            try {
+                const file = fileInput.files[0];
+                const content = await readFileContent(file);
+
+                const evaluationPrompt = {
+                    contents: [{
+                        parts: [{
+                            text: `You are a supportive and encouraging art/writing therapist. 
+                                  Evaluate this creative work with empathy and positivity.
+                                  Focus on effort, expression, and emotional engagement rather than technical perfection.
+                                  Provide specific positive feedback and gentle suggestions for future exploration.
+                                  Keep the tone warm and maternal.
+                                  Structure your response with clear paragraphs and use encouraging language.
+                                  The submitted work is: ${content}`
+                        }]
+                    }]
+                };
+
+                const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(evaluationPrompt)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to evaluate submission');
+                }
+
+                const data = await response.json();
+                const feedback = data.candidates[0].content.parts[0].text;
+
+                document.getElementById('feedbackText').innerHTML = feedback
+                    .replace(/\n\n/g, '<br><br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                document.getElementById('feedbackContainer').style.display = 'block';
+                
+                completedTasks++;
+                document.getElementById('tasksCompleted').textContent = completedTasks;
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Unable to evaluate your submission. Please try again.');
+            } finally {
+                submitButton.disabled = false;
+                loadingSection.style.display = 'none';
+            }
+        }
+
+        function readFileContent(file) {
+            return new Promise((resolve, reject) => {
+                if (file.type.startsWith('image/')) {
+                    resolve(`[Image uploaded: ${file.name} (${file.type})]`);
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = (e) => reject(e);
+                    reader.readAsText(file);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

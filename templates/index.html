@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MindBridge</div>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="hobbyquest.html">Hobby Quest</a></li>
+                    <li><a href="women.html">Nurture Nest</a></li>
+                    <li><a href="activities.html">Activity</a></li>
+                    <li><a href="calmspace.html">Calm Space</a></li>
+                    <li><a href="games.html">Games</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h3>Welcome to MindBridge</h3>
+        <h1>Your Personalized Mental Health Companion</h1>
+        
+        <a href="{{ url_for('chat') }}" class="chat-btn">Chat Now</a>
+    </section>
+    
+    <section class="features">
+        <div class="feature">
+            <i class="fas fa-comments"></i>
+            <h3>Emotion-Driven Responses</h3>
+            <p>MindBridge understands your emotional state by sentiment analysis and responds accordingly.</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-file-alt"></i>
+            <h3>Digital Safe Place</h3>
+            <p>All you need is someone to listen. The Digital Safe Space allows you to express yourself.</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-envelope"></i>
+            <h3>Hope Letters</h3>
+            <p>MindBridge helps you write letters to yourself filled with encouragement and hope.</p>
+        </div>
+    </section>
+    
+    <section id="about" class="about-section">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img1.jpg" alt="AI Chatbot Illustration">
+            <div class="about-text">
+                <h3>Emotion-Driven Adaptive Support</h3>
+                <p>At MindBridge, we prioritize meaningful interactions. By leveraging advanced sentiment analysis, our chatbot tailors responses to your emotional state.</p>
+            </div>
+        </div>
+        <div class="about-content">
+            <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img2.jpg" alt="AI Chatbot Illustration">
+            <div class="about-text">
+                <h3>Hope Letters for Self-Empowerment</h3>
+                <p>We believe in the power of self-motivation. Our hope letter feature allows you to write messages to your future self, offering encouragement and positivity during tough times.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <h2>Services Provided</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img3.png" alt="AI Chatbot Illustration">
+                <h3>Emotion-Driven Adaptive Support</h3>
+            </div>
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img4.png" alt="AI Chatbot Illustration">
+                <h3>Digital Safe Space</h3>
+            </div>
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img5.png" alt="AI Chatbot Illustration">
+                <h3>Hope Letters</h3>
+            </div>
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img6.png" alt="AI Chatbot Illustration">
+                <h3>Interactive Storytelling Therapy</h3>
+            </div>
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img7.png" alt="AI Chatbot Illustration">
+                <h3>Tailored Coping Strategies</h3>
+            </div>
+            <div class="service-card">
+                <img src="C:\Users\amirt\OneDrive\Desktop\chatbot\prototype\img8.png" alt="AI Chatbot Illustration">
+                <h3>Guided Journaling for Self-Reflection</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We'd love to hear from you! Reach out to us for any inquiries or support.</p>
+    <div class="contact-container">
+        <form class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Contact Us Section Styling -->
+<style>
+    .contact-section {
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #e6e6fa, #d8bfd8, #dda0dd);
+        color: #333;
+        text-align: center;
+    }
+
+    .contact-container {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .contact-form input, .contact-form textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #dda0dd;
+        border-radius: 5px;
+    }
+
+    .contact-form button {
+        background-color: #9370db;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 20px;
+    }
+</style>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const links = document.querySelectorAll("nav ul li a");
+            links.forEach(link => {
+                link.addEventListener("click", function (event) {
+                    if (this.getAttribute("href").startsWith("#")) {
+                        event.preventDefault();
+                        const targetId = this.getAttribute("href").substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa, #d8bfd8, #dda0dd);
+            color: #333;
+            text-align: center;
+        }
+
+        header {
+            background-color: rgba(221, 160, 221, 0.2);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4b0082;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links ul li a {
+            text-decoration: none;
+            color: #4b0082;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .hero {
+            padding: 50px 20px;
+        }
+
+        .chat-btn {
+            background-color: #9370db;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px;
+        }
+
+        .feature {
+            background: rgba(221, 160, 221, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+        }
+
+        .about-section {
+            padding: 60px 20px;
+            background: white;
+            color: #333;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .about-content img {
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        .services-section {
+            padding: 60px 20px;
+            background: white;
+            color: #333;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #9370db, #8a2be2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .service-card img {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+        }
+    </style>
+</body>
+</html>

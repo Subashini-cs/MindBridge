@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - MindBridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, 
+                rgb(230, 230, 250) 0%,  /* Light lavender */
+                rgb(221, 210, 245) 35%, /* Softer lavender */
+                rgb(204, 192, 232) 50%, /* Muted purple */
+                rgb(240, 220, 255) 100% /* Very light purple */
+            );
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            padding: 20px;
+            background: rgba(128, 0, 128, 0.2); /* Soft purple with transparency */
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4B0082; /* Indigo */
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #4B0082; /* Indigo */
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin: 30px 0;
+            color: #4B0082; /* Indigo */
+        }
+
+        .activities-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: #E6E6FA; /* Light lavender */
+            color: #4B0082; /* Indigo */
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 150px;
+            text-align: center;
+            transition: transform 0.2s;
+            border: 2px solid #9370DB; /* Medium purple */
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+            background: #D8BFD8; /* Thistle */
+        }
+
+        .paper {
+            background: #F0F0FF; /* Very light lavender */
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 300px;
+            color: #4B0082; /* Indigo */
+            font-size: 16px;
+            outline: none;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            background-image: linear-gradient(#9370DB 1px, transparent 1px); /* Soft purple lines */
+            background-size: 100% 2em;
+            line-height: 2em;
+            padding-top: 1.2em;
+            border: 1px solid #9370DB; /* Medium purple */
+            box-shadow: 0 0 10px rgba(128,0,128,0.2);
+        }
+
+        .paper::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #800080; /* Purple */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background-color: #9370DB; /* Medium purple */
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #800080; /* Purple */
+        }
+
+        .entries-container {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .entry {
+            background: #F0F0FF; /* Very light lavender */
+            color: #4B0082; /* Indigo */
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(128,0,128,0.2);
+            border: 1px solid #9370DB; /* Medium purple */
+        }
+
+        .view-toggle {
+            color: #9370DB; /* Medium purple */
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MindBridge</div>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Journaling</a></li>
+                    <li><a href="#">Hope Letters</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="activities-container">
+        <h1>Welcome to Your Activities</h1>
+        <div class="options">
+            <div class="option" onclick="selectActivity('journal')">Journaling</div>
+            <div class="option" onclick="selectActivity('hope')">Hope Letters</div>
+        </div>
+        
+        <div id="activity-section">
+            <h3 id="activity-title"></h3>
+            <textarea id="paper" class="paper" placeholder="Start writing..."></textarea>
+            <div class="button-container">
+                <button class="action-btn" onclick="saveEntry()">Save Entry</button>
+                <button class="action-btn" onclick="toggleEntries()">View Entries</button>
+            </div>
+            <div id="entries-container" class="entries-container">
+                <h3>Your Previous Entries</h3>
+                <div id="entries-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedActivity = "";
+
+        function selectActivity(activity) {
+            selectedActivity = activity;
+            document.getElementById("activity-title").innerText = 
+                activity === "journal" ? "Your Journal" : "Your Hope Letters";
+            document.getElementById("paper").value = "";
+            document.getElementById("entries-container").style.display = "none";
+            loadEntries();
+        }
+
+        function saveEntry() {
+            const content = document.getElementById("paper").value.trim();
+            if (content === "") return;
+            
+            const entry = {
+                content: content,
+                date: new Date().toLocaleString()
+            };
+            
+            let entries = JSON.parse(localStorage.getItem(selectedActivity) || "[]");
+            entries.unshift(entry);
+            localStorage.setItem(selectedActivity, JSON.stringify(entries));
+            
+            document.getElementById("paper").value = "";
+            loadEntries();
+            alert("Entry saved successfully!");
+        }
+
+        function loadEntries() {
+            const entriesList = document.getElementById("entries-list");
+            entriesList.innerHTML = "";
+            
+            let entries = JSON.parse(localStorage.getItem(selectedActivity) || "[]");
+            entries.forEach((entry, index) => {
+                let div = document.createElement("div");
+                div.className = "entry";
+                div.innerHTML = `
+                    <strong>Entry ${entries.length - index}</strong>
+                    <div style="color: #666; font-size: 0.9em; margin: 5px 0;">
+                        ${entry.date}
+                    </div>
+                    <p>${entry.content}</p>`;
+                entriesList.appendChild(div);
+            });
+        }
+
+        function toggleEntries() {
+            const entriesContainer = document.getElementById("entries-container");
+            const currentDisplay = entriesContainer.style.display;
+            entriesContainer.style.display = currentDisplay === "none" ? "block" : "none";
+            loadEntries();
+        }
+
+        // Initialize with journaling by default
+        window.onload = () => selectActivity('journal');
+    </script>
+</body>
+</html>

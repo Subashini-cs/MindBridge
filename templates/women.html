@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge - Postpartum Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MindBridge</div>
+            <div class="nav-links">
+                
+            </div>
+        </nav>
+    </header>
+
+    <div class="welcome-section">
+        <h1>Welcome to Your Safe Space, Mama</h1>
+        <p>Your journey through motherhood matters. We're here to support you every step of the way.</p>
+    </div>
+
+    <div class="features-grid">
+        <!-- Crying Decoder Feature -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-baby"></i>
+            </div>
+            <h3>Crying Decoder</h3>
+            <p>Understand your baby's different cries and needs with our AI-powered decoder.</p>
+            <button class="feature-btn" onclick="window.location.href='crying-decoder.html'">
+                Decode Now
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Mood Boosting Challenges -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-sun"></i>
+            </div>
+            <h3>Daily Mood Boosters</h3>
+            <p>Engaging AI-guided activities designed to elevate your mood and energy.</p>
+            <button class="feature-btn" onclick="window.location.href='moodbooster.html'">
+                Start Challenge
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Postpartum Assessment -->
+        <div class="feature-card highlight">
+            <div class="feature-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3>Begin Your Journey</h3>
+            <p>Take our gentle assessment to receive personalized support for your postpartum experience.</p>
+            <button class="feature-btn primary" onclick="window.location.href='assessment.html'">
+                Start Assessment
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Mom & Baby Bonding -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-hands-holding-child"></i>
+            </div>
+            <h3>Mindful Bonding Time</h3>
+            <p>Discover beautiful ways to connect with your baby through guided bonding exercises.</p>
+            <button class="feature-btn" onclick="window.location.href='bondingtime.html'">
+                Explore Activities
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Bedtime Stories -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-moon"></i>
+            </div>
+            <h3>Bedtime Stories</h3>
+            <p>Soothing voice-narrated stories to help you and your baby drift into peaceful sleep.</p>
+            <button class="feature-btn" onclick="window.location.href='bedstory.html'">
+                Listen Now
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="support-section">
+        <div class="support-content">
+            <h2>You're Not Alone</h2>
+            <p>Every mom's journey is unique. Our AI-powered support system is here 24/7 to provide:</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Guided relaxation exercises</li>
+                <li><i class="fas fa-check-circle"></i> Nutritional recommendations</li>
+                <li><i class="fas fa-check-circle"></i> Expert parenting guidance</li>
+            </ul>
+        </div>
+    </div>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa, #d8bfd8, #9370db);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #9370db;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #9370db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 160px 20px 80px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .welcome-section h1 {
+            font-size: 3em;
+            margin: 0;
+            color: #9370db;
+        }
+
+        .welcome-section p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 20px auto;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card.highlight {
+            background: linear-gradient(135deg, #e6e6fa, #d8bfd8);
+            border: 2px solid #9370db;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #9370db;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin: 0 0 15px 0;
+            color: #9370db;
+        }
+
+        .feature-btn {
+            background: rgba(147, 112, 219, 0.3);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #9370db;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .feature-btn:hover {
+            background: rgba(147, 112, 219, 0.5);
+        }
+
+        .feature-btn.primary {
+            background: #9370db;
+            color: white;
+        }
+
+        .feature-btn.primary:hover {
+            background: #7a5dbb;
+        }
+
+        .support-section {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .support-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .support-content h2 {
+            font-size: 2.5em;
+            margin: 0 0 30px 0;
+            color: #9370db;
+        }
+
+        .support-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .support-content li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .support-content li i {
+            color: #9370db;
+        }
+
+        .chat-btn {
+            background: #9370db;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-btn:hover {
+            background: #7a5dbb;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .welcome-section h1 {
+                font-size: 2em;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-content ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

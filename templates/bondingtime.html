@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mindful Baby Bonding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #e6e6fa; /* Light lavender background */
+        }
+        #activity-container {
+            background-color: #f0f0ff; /* Very light lavender white */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(128,0,128,0.1); /* Soft purple shadow */
+        }
+        #activity-image {
+            max-width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        #new-activity-btn {
+            background-color: #9370db; /* Medium purple */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+        #new-activity-btn:hover {
+            background-color: #7b68ee; /* Slightly lighter purple */
+        }
+        #activity-description {
+            white-space: pre-line;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #4b0082; /* Indigo, a deep purple */
+        }
+        #loading-indicator {
+            display: none;
+            color: #8a2be2; /* Bluish purple */
+            margin-top: 20px;
+        }
+        #error-message {
+            color: #800080; /* Purple */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="activity-container">
+        <h1>Mindful Baby Bonding</h1>
+        
+        <img id="activity-image" src="https://via.placeholder.com/800x400" alt="Activity Image">
+        
+        <h2 id="activity-title">Loading Activity...</h2>
+        <p id="activity-description">Please wait while we prepare a bonding experience.</p>
+        
+        <div id="loading-indicator">Generating activity...</div>
+        <div id="error-message"></div>
+        
+        <button id="new-activity-btn">New Activity</button>
+    </div>
+
+    <script>
+        // Configuration (REPLACE WITH YOUR ACTUAL KEYS)
+        const CONFIG = {
+            GEMINI_API_KEY: 'AIzaSyCSiOHQS-_ctcrUyjCd0rpIurbkP8vGWok',
+            PEXELS_API_KEY: 'JTqxbwKc9qOIXOJ2CMr2VJyW16vF1EnAaR1t1RriuFpYd4HryvMbqKzh'
+        };
+
+        // Comprehensive Activity Themes
+        const ACTIVITY_THEMES = [
+            {
+                "title": "Gentle Touch Exploration",
+                "keywords": ["baby", "touch", "sensory", "soft", "massage"],
+                "aiPrompt": "Create a detailed baby bonding activity focusing on gentle touch and sensory exploration. Describe step-by-step how parents can use soft touches to connect with their baby."
+            },
+            {
+                "title": "Musical Bonding Journey",
+                "keywords": ["baby", "music", "singing", "rhythm", "lullaby"],
+                "aiPrompt": "Design an interactive musical bonding experience for parents and babies. Explain how music and singing can create emotional connection and support infant development."
+            },
+            {
+                "title": "Mindful Breathing Connection",
+                "keywords": ["baby", "calm", "breathing", "relaxation", "meditation"],
+                "aiPrompt": "Develop a mindful breathing exercise for parents to do with their babies. Describe techniques for synchronizing breath and creating a calm, peaceful environment."
+            },
+            {
+                "title": "Nature Sounds Interaction",
+                "keywords": ["baby", "nature", "sounds", "listening", "environment"],
+                "aiPrompt": "Create a baby bonding activity centered around nature sounds. Explain how different sounds can stimulate baby's senses and create a soothing interaction."
+            },
+            {
+                "title": "Gentle Movement Dance",
+                "keywords": ["baby", "movement", "dance", "connection", "physical"],
+                "aiPrompt": "Design a gentle movement and dance activity for parents and babies. Describe how synchronized movements can enhance emotional and physical connection."
+            },
+            {
+                "title": "Texture Discovery Play",
+                "keywords": ["baby", "textures", "learning", "exploration", "sensory"],
+                "aiPrompt": "Develop a texture exploration activity that helps babies learn through touch. Explain how different textures can stimulate cognitive and sensory development."
+            },
+            {
+                "title": "Emotional Mirroring Exercise",
+                "keywords": ["baby", "emotions", "connection", "expression", "interaction"],
+                "aiPrompt": "Create an emotional mirroring exercise for parents to enhance non-verbal communication with their babies. Describe techniques for reading and responding to baby's emotions."
+            }
+        ];
+
+        // DOM Elements
+        const activityImage = document.getElementById('activity-image');
+        const activityTitle = document.getElementById('activity-title');
+        const activityDescription = document.getElementById('activity-description');
+        const newActivityBtn = document.getElementById('new-activity-btn');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const errorMessage = document.getElementById('error-message');
+
+        // Fetch image from Pexels
+        async function fetchPexelsImage(keywords) {
+            try {
+                const response = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(keywords.join(' '))}&per_page=1`, {
+                    headers: {
+                        'Authorization': CONFIG.PEXELS_API_KEY
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Pexels API request failed');
+                }
+                
+                const data = await response.json();
+                return data.photos[0]?.src?.large || 'https://via.placeholder.com/800x400';
+            } catch (error) {
+                console.error('Error fetching Pexels image:', error);
+                return 'https://via.placeholder.com/800x400';
+            }
+        }
+
+        // Generate activity description using Gemini AI
+        async function generateActivityDescription(theme) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${CONFIG.GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{ 
+                            parts: [{ 
+                                text: `Create a structured 5-point baby bonding activity description. ${theme.aiPrompt} 
+                                
+                                Format the response as a numbered list without using bullet points or stars. 
+                                Make each point practical, clear, and focused on emotional connection.`
+                            }] 
+                        }]
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Gemini AI API request failed');
+                }
+                
+                const data = await response.json();
+                const description = data.candidates[0]?.content?.parts[0]?.text || 
+                    "1. Create a calm environment\n2. Connect through gentle touch\n3. Observe and respond to baby's cues\n4. Maintain loving eye contact\n5. Breathe together peacefully";
+                
+                // Clean up the description if needed
+                return description.replace(/^\d+\.\s*/gm, (match) => match);
+            } catch (error) {
+                console.error('Error generating activity description:', error);
+                return "1. Create a calm environment\n2. Connect through gentle touch\n3. Observe and respond to baby's cues\n4. Maintain loving eye contact\n5. Breathe together peacefully";
+            }
+        }
+
+        // Fetch and display new activity
+        async function fetchNewActivity() {
+            // Reset UI
+            errorMessage.textContent = '';
+            loadingIndicator.style.display = 'block';
+            newActivityBtn.disabled = true;
+            
+            try {
+                // Randomly select a theme
+                const theme = ACTIVITY_THEMES[Math.floor(Math.random() * ACTIVITY_THEMES.length)];
+                
+                // Fetch image and description concurrently
+                const [imageUrl, description] = await Promise.all([
+                    fetchPexelsImage(theme.keywords),
+                    generateActivityDescription(theme)
+                ]);
+                
+                // Update UI
+                activityTitle.textContent = theme.title;
+                activityDescription.textContent = description;
+                activityImage.src = imageUrl;
+            } catch (error) {
+                console.error('Error generating activity:', error);
+                errorMessage.textContent = 'Failed to generate activity. Please try again.';
+            } finally {
+                // Reset UI
+                loadingIndicator.style.display = 'none';
+                newActivityBtn.disabled = false;
+            }
+        }
+
+        // Initial load
+        fetchNewActivity();
+
+        // New activity on button click
+        newActivityBtn.addEventListener('click', fetchNewActivity);
+    </script>
+</body>
+</html>

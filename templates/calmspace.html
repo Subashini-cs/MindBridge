@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calm Space Video Experience</title>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, 
+                #e6e6fa,    /* Light lavender */
+                #d8bfd8,    /* Thistle */
+                #dda0dd     /* Plum */
+            );
+            min-height: 100vh;
+            color: #4b0082;  /* Indigo */
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #4b0082;  /* Indigo */
+        }
+
+        #videoContainer {
+            margin: 2rem auto;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            background: rgba(128, 0, 128, 0.2);  /* Soft purple */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(128, 0, 128, 0.1);
+        }
+
+        input {
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            border: 2px solid #9370db;  /* Medium purple */
+            border-radius: 8px;
+            width: 60%;
+            margin-bottom: 1rem;
+            background-color: #f0f0ff;  /* Very light lavender */
+            color: #4b0082;  /* Indigo */
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #9370db;  /* Medium purple */
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #800080;  /* Purple */
+        }
+
+        #currentInfo {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(147, 112, 219, 0.2);  /* Soft medium purple */
+            border-radius: 8px;
+            display: inline-block;
+            color: #4b0082;  /* Indigo */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calm Space Videos</h1>
+        <input type="text" id="userInput" placeholder="Enter environment (e.g., beach, forest)">
+        <button onclick="fetchVideo()">Play Video</button>
+        <div id="videoContainer">
+            <div id="player"></div>
+        </div>
+        <div id="currentInfo">Enter a calming environment to begin</div>
+    </div>
+
+    <script>
+        let player;
+        const API_KEY = 'AIzaSyBy5sqGE_UQ0sTwBK7dmhSEBy7VElaPWDU'; // Replace with your YouTube Data API key
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '100%',
+                width: '100%',
+                videoId: '',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 1,
+                    'rel': 0,
+                    'modestbranding': 1,
+                    'loop': 1
+                },
+                events: {
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                player.playVideo();
+            }
+        }
+
+        async function fetchVideo() {
+            const userPrompt = document.getElementById('userInput').value.trim();
+            if (!userPrompt) {
+                document.getElementById('currentInfo').textContent = "Please enter a search term.";
+                return;
+            }
+
+            const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(userPrompt)}+calm+relaxing&maxResults=1&type=video&key=${API_KEY}`;
+            try {
+                const response = await fetch(searchUrl);
+                const data = await response.json();
+                if (data.items.length > 0) {
+                    const videoId = data.items[0].id.videoId;
+                    player.loadVideoById(videoId);
+                    document.getElementById('currentInfo').textContent = data.items[0].snippet.title;
+                } else {
+                    document.getElementById('currentInfo').textContent = "No videos found. Try a different term.";
+                }
+            } catch (error) {
+                document.getElementById('currentInfo').textContent = "Error fetching video. Try again later.";
+                console.error("YouTube API Error:", error);
+            }
+        }
+    </script>
+</body>
+</html>

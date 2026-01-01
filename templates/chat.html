@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 100vh;
+            background: linear-gradient(135deg, #621f8f, #000000, #400e91);
+        }
+        .chat-container {
+            width: 700px;
+            height: 550px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .chat-message.bot {
+            justify-content: flex-start;
+        }
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        .chat-bubble {
+            padding: 10px 20px;
+            border-radius: 20px;
+            max-width: 60%;
+            word-wrap: break-word;
+            background-color: #f1f1f1;
+        }
+        .chat-bubble.bot {
+            background-color: #d1d1d1;
+        }
+        .chat-bubble.user {
+            background-color:  #621f8f;
+            color: white;
+        }
+        .input-container {
+            display: flex;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-top: 1px solid #ccc;
+        }
+        .input-container input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+        .input-container button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        .input-container button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-box" id="chatBox">
+            <!-- Messages will be appended here -->
+        </div>
+        <div class="input-container">
+            <input type="text" id="userMessage" placeholder="Type your message..." />
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Function to append messages to the chat box
+            function appendMessage(message, sender) {
+                var messageElement = $('<div class="chat-message ' + sender + '"></div>');
+                var bubble = $('<div class="chat-bubble ' + sender + '"></div>').text(message);
+                messageElement.append(bubble);
+                $('#chatBox').append(messageElement);
+                $('#chatBox').scrollTop($('#chatBox')[0].scrollHeight);  // Scroll to the bottom
+            }
+
+            // Handle sending messages
+            $('#sendMessage').click(function() {
+                var userMessage = $('#userMessage').val().trim();
+                if (userMessage) {
+                    appendMessage(userMessage, 'user');  // Append user message
+                    $('#userMessage').val('');  // Clear input field
+
+                    // Show bot typing message
+                    appendMessage('Thinking...', 'bot');
+
+                    $.ajax({
+    type: "POST",
+    url: "/get_response",
+    contentType: "application/json",
+    data: JSON.stringify({ message: userMessage, role: "friend" }),
+    success: function(response) {
+        $('.chat-message.bot:last-child .chat-bubble').text(response.bot_response);
+    },
+    error: function() {
+        $('.chat-message.bot:last-child .chat-bubble').text('Error: Could not connect to server.');
+    }
+});
+
+                }
+            });
+
+            // Allow sending messages with Enter key
+            $('#userMessage').keypress(function(e) {
+                if (e.which == 13) {
+                    $('#sendMessage').click();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

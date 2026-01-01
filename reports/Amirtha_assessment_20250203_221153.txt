@@ -1,0 +1,45 @@
+Postpartum Mental Health Assessment Report
+Patient Name: Amirtha
+Date: 2025-02-03 22:11
+--------------------------------------------------
+
+Assessment Details:
+Q: Do you often feel sad or low?
+A: Never (Score: 0)
+
+Q: Are you enjoying things like you used to?
+A: Almost Always (Score: 3)
+
+Q: Do you feel overwhelmed with daily tasks?
+A: Never (Score: 0)
+
+Q: Are you having trouble sleeping?
+A: Sometimes (Score: 1)
+
+Q: Do you feel anxious or worried most of the time?
+A: Never (Score: 0)
+
+Q: Are you having trouble concentrating?
+A: Never (Score: 0)
+
+Q: Do you feel like you're not coping well?
+A: Sometimes (Score: 1)
+
+Q: Do you feel hopeless about the future?
+A: Never (Score: 0)
+
+Q: Are you experiencing mood swings?
+A: Never (Score: 0)
+
+Q: Have you had thoughts of harming yourself?
+A: Never (Score: 0)
+
+Risk Assessment: Low risk of postpartum depression.
+Total Score: 5
+
+Recommended Self-Care Strategies:
+1. Maintain a consistent sleep schedule
+2. Practice daily self-care activities
+3. Stay connected with supportive friends and family
+4. Engage in light exercise or walking
+5. Practice mindfulness or meditation

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedtime Stories for New Mothers</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        .stars {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 
+                100px 200px white,
+                200px 100px white,
+                300px 300px white,
+                400px 150px white,
+                500px 250px white,
+                600px 100px white,
+                700px 200px white,
+                800px 300px white,
+                900px 150px white;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .moon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fef6e4, #f8e3bd);
+            box-shadow: 0 0 20px #fef6e4;
+        }
+        .loading {
+            display: none;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-indigo-900 via-purple-900 to-pink-900">
+    <!-- Stars background -->
+    <div class="stars fixed top-0 left-0 w-full h-full"></div>
+
+    <div class="container mx-auto px-4 py-8 relative">
+        <!-- Moon -->
+        <div class="moon absolute top-8 right-8"></div>
+
+        <!-- Main content -->
+        <div class="max-w-2xl mx-auto bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-lg p-8 shadow-2xl text-white mt-20">
+            <h1 class="text-4xl font-bold mb-6 text-center">Bedtime Stories for New Mothers</h1>
+            
+            <div class="mb-8">
+                <button id="generateStory" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 mb-4">
+                    Generate New Story
+                </button>
+                <button id="playStory" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Read Story Aloud
+                </button>
+                <div id="loading" class="loading text-center mt-2">
+                    Preparing voice...
+                </div>
+            </div>
+
+            <div id="storyContainer" class="prose prose-lg prose-invert max-w-none">
+                <p class="text-lg leading-relaxed" id="storyText">
+                    Click "Generate New Story" to begin your journey into a peaceful night's rest...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let speaking = false;
+        let speech = null;
+        let selectedVoice = null;
+
+        // Function to initialize and select a female voice
+        function initVoice() {
+            return new Promise((resolve) => {
+                speech = new SpeechSynthesisUtterance();
+                
+                // Function to find and set a female voice
+                function setFemaleVoice() {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Try to find a female voice (many voices include "female" in their name)
+                    selectedVoice = voices.find(voice => 
+                        voice.name.toLowerCase().includes('female') || 
+                        voice.name.toLowerCase().includes('samantha') ||
+                        voice.name.toLowerCase().includes('alice') ||
+                        voice.name.toLowerCase().includes('karen') ||
+                        voice.name.toLowerCase().includes('victoria')
+                    );
+                    
+                    // If no explicitly female voice is found, try to find any voice that sounds female
+                    if (!selectedVoice) {
+                        selectedVoice = voices.find(voice => voice.name.toLowerCase().includes('en-us')) || voices[0];
+                    }
+                    
+                    if (selectedVoice) {
+                        speech.voice = selectedVoice;
+                        speech.rate = 0.9;  // Slightly slower for better clarity
+                        speech.pitch = 1.1; // Slightly higher pitch for a more feminine voice
+                        speech.volume = 1;
+                        resolve();
+                    }
+                }
+
+                // Handle voice loading
+                if (window.speechSynthesis.getVoices().length) {
+                    setFemaleVoice();
+                } else {
+                    window.speechSynthesis.onvoiceschanged = function() {
+                        setFemaleVoice();
+                    };
+                }
+            });
+        }
+
+        // Initialize voice when page loads
+        window.onload = initVoice;
+
+        // Sample stories (replace with Gemini API integration)
+        const sampleStories = [
+            `Dear new mother, tonight's story is about Sarah, who like you, had just welcomed her precious little one. In those quiet moments of 3 AM feedings, she discovered a strength she never knew she had. Each time her baby smiled, it was like the sun breaking through clouds, making every sleepless night worthwhile. Remember, like Sarah, you're not just caring for your baby – you're growing into a stronger version of yourself with each passing day.`,
+            
+            `Tonight, let me tell you about Maya's garden of motherhood. In the early days after bringing her baby home, she felt like a gardener learning to tend to the most precious flower. Some days were sunny, filled with baby giggles and milestone moments. Other days brought rain – tears and uncertainty. But like all good gardeners, Maya learned that both sun and rain were necessary for growth. Your journey, dear mother, is your own beautiful garden in bloom.`,
+
+            `Let me share the story of Emma's lullaby. Every night, as she cradled her newborn, she would hum a simple melody. At first, she worried she wasn't doing it right, that her voice wasn't perfect. But as the days passed, she realized that to her baby, her voice was the most beautiful sound in the world. Just like Emma, your love and presence are exactly what your baby needs – perfectly imperfect and absolutely beautiful.`
+        ];
+
+        document.getElementById('generateStory').addEventListener('click', async function() {
+            try {
+                // Here you would integrate with Gemini API
+                const randomStory = sampleStories[Math.floor(Math.random() * sampleStories.length)];
+                document.getElementById('storyText').textContent = randomStory;
+                
+                // Stop any ongoing speech when generating new story
+                if (speaking) {
+                    window.speechSynthesis.cancel();
+                    speaking = false;
+                    updatePlayButton(false);
+                }
+            } catch (error) {
+                console.error('Error generating story:', error);
+            }
+        });
+
+        function updatePlayButton(isPlaying) {
+            const button = document.getElementById('playStory');
+            const loading = document.getElementById('loading');
+            if (isPlaying) {
+                button.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Stop Reading
+                `;
+                loading.style.display = 'none';
+            } else {
+                button.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Read Story Aloud
+                `;
+            }
+        }
+
+        document.getElementById('playStory').addEventListener('click', async function() {
+            const text = document.getElementById('storyText').textContent;
+            
+            if (speaking) {
+                window.speechSynthesis.cancel();
+                speaking = false;
+                updatePlayButton(false);
+            } else {
+                const loading = document.getElementById('loading');
+                loading.style.display = 'block';
+                
+                // Make sure voice is initialized
+                if (!selectedVoice) {
+                    await initVoice();
+                }
+                
+                speech.text = text;
+                window.speechSynthesis.speak(speech);
+                speaking = true;
+                updatePlayButton(true);
+            }
+        });
+
+        // Handle speech ending
+        speech.onend = function() {
+            speaking = false;
+            updatePlayButton(false);
+        };
+
+        // Handle speech errors
+        speech.onerror = function() {
+            speaking = false;
+            updatePlayButton(false);
+            document.getElementById('loading').style.display = 'none';
+            alert('There was an error playing the audio. Please try again.');
+        };
+    </script>
+</body>
+</html>

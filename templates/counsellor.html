@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge - Counselor Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">MindBridge</div>
+            <div class="profile-section">
+                <div class="counselor-info">
+                    <span class="counselor-name">Dr. Sarah</span>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="dropdown">
+                    <button class="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="chat-container">
+        <div class="chat-sidebar">
+            <div class="sidebar-header">
+                <h2>Inbox</h2>
+                <span class="new-messages">3 new messages</span>
+            </div>
+            <div class="conversation-list">
+                <div class="conversation active">
+                    <div class="chat-preview">
+                        <i class="fas fa-robot bot-icon"></i>
+                        <div class="preview-content">
+                            <h3>Chat Session #1</h3>
+                            <p>User needs guidance with anxiety...</p>
+                        </div>
+                        <span class="time">Now</span>
+                    </div>
+                </div>
+                <div class="conversation">
+                    <div class="chat-preview">
+                        <i class="fas fa-robot bot-icon"></i>
+                        <div class="preview-content">
+                            <h3>Chat Session #2</h3>
+                            <p>Discussion about stress management...</p>
+                        </div>
+                        <span class="time">2h ago</span>
+                    </div>
+                </div>
+                <div class="conversation">
+                    <div class="chat-preview">
+                        <i class="fas fa-robot bot-icon"></i>
+                        <div class="preview-content">
+                            <h3>Chat Session #3</h3>
+                            <p>User seeking advice on depression...</p>
+                        </div>
+                        <span class="time">3h ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <h2>Chat Session #1</h2>
+                    <span class="session-status">Active Session</span>
+                </div>
+            </div>
+
+            <div class="chat-messages">
+                <div class="message bot">
+                    <i class="fas fa-robot bot-icon"></i>
+                    <div class="message-content">
+                        <div class="message-text">
+                            User has expressed feelings of anxiety and needs professional guidance. Here are the key points from our conversation:
+                            - Experiencing panic attacks
+                            - Difficulty sleeping
+                            - Work-related stress
+                        </div>
+                        <span class="message-time">10:30 AM</span>
+                    </div>
+                </div>
+
+                <div class="message counselor">
+                    <div class="message-content">
+                        <div class="message-text">
+                            Thank you for bringing this to my attention. I'll help guide the user through some anxiety management techniques.
+                        </div>
+                        <span class="message-time">10:32 AM</span>
+                    </div>
+                </div>
+
+                <div class="message bot">
+                    <i class="fas fa-robot bot-icon"></i>
+                    <div class="message-content">
+                        <div class="message-text">
+                            User has also mentioned interest in learning breathing exercises. Would you like to recommend specific techniques?
+                        </div>
+                        <span class="message-time">10:33 AM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <form class="input-form">
+                    <input type="text" placeholder="Type your response...">
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #621f8f, #000000, #400e91);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .counselor-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .counselor-name {
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(206, 68, 165, 0.3);
+        }
+
+        .chat-container {
+            display: flex;
+            flex: 1;
+            margin: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .chat-sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            margin: 0 0 10px 0;
+        }
+
+        .new-messages {
+            color: #ce44a5;
+            font-size: 0.9em;
+        }
+
+        .conversation-list {
+            overflow-y: auto;
+        }
+
+        .conversation {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .conversation:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .conversation.active {
+            background: rgba(206, 68, 165, 0.2);
+        }
+
+        .chat-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .preview-content {
+            flex: 1;
+        }
+
+        .preview-content h3 {
+            margin: 0;
+            font-size: 1em;
+        }
+
+        .preview-content p {
+            margin: 5px 0 0 0;
+            opacity: 0.7;
+            font-size: 0.9em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .time {
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-info h2 {
+            margin: 0;
+        }
+
+        .session-status {
+            font-size: 0.9em;
+            color: #4CAF50;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 15px;
+            max-width: 70%;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.counselor {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .bot-icon {
+            font-size: 24px;
+            color: #ce44a5;
+        }
+
+        .message-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .message.counselor .message-content {
+            background: rgba(206, 68, 165, 0.2);
+        }
+
+        .message-text {
+            margin-bottom: 5px;
+        }
+
+        .message-time {
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        .input-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-form button {
+            background: #ce44a5;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .input-form button:hover {
+            background: #b33b8e;
+        }
+    </style>
+
+    <script>
+        // Add click handlers for conversations
+        document.querySelectorAll('.conversation').forEach(conv => {
+            conv.addEventListener('click', () => {
+                document.querySelectorAll('.conversation').forEach(c => {
+                    c.classList.remove('active');
+                });
+                conv.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
